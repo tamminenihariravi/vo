@@ -1,0 +1,51 @@
+# ==============================================================================
+# Intel RealSense D435if & Decoupled CPU-VIO Configuration
+# ==============================================================================
+
+camera:
+  name: "Intel RealSense D435if"
+  width: 640
+  height: 480
+  fps: 30
+  intrinsics:
+    fx: 607.14
+    fy: 607.16
+    cx: 323.19
+    cy: 255.51
+
+# Slide 10: Active Stereo Quadratic Depth Noise Model: sigma_d = alpha_0 + alpha_1 * d^2
+depth_noise:
+  alpha_0: 0.002       # Baseline noise floor (meters)
+  alpha_1: 0.0015      # Quadratic coefficient (meters^-1) for active IR baseline B=50mm
+  beta: 0.030          # Depth edge gradient penalty
+  min_depth: 0.25      # Blind zone cut-off (meters)
+  max_depth: 3.50      # Maximum reliable stereo cut-off (meters)
+
+# Slide 14: Decoupled 6-DoF Pose Optimizer
+optimizer:
+  # Stage 1: Fast SO(3) Rotation Fusion
+  visual_weight: 0.75  # omega* = 0.75 * omega_vis + 0.25 * omega_imu
+  imu_weight: 0.25
+  # Stage 2: Huber-Weighted Translation Average
+  huber_delta: 2.5     # Robust Huber threshold (Slide 14)
+  inlier_threshold_m: 0.06
+  min_inliers: 12
+  max_irls_iterations: 10
+
+# Gyroscope & Stationarity (ZUPT)
+imu:
+  gyro_rate_hz: 200
+  startup_calibration_sec: 2.0
+  startup_min_samples: 400
+  startup_max_std_rad_s: 0.01
+  zupt_flow_threshold_px: 0.35
+  zupt_gyro_threshold_rad_s: 0.025
+  zupt_confirmation_frames: 3
+  online_bias_time_constant_sec: 60.0
+
+# Feature Tracking & Keyframes
+tracker:
+  max_features: 300
+  keyframe_disparity_px: 3.5
+  keyframe_rotation_deg: 2.5
+  keyframe_inlier_ratio: 0.65

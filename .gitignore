@@ -1,0 +1,14 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Temporary results and recordings
+results/
+tmp/
+*.db3
+*.bag
+
+# OS generated
+.DS_Store
+Thumbs.db
